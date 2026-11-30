@@ -1,0 +1,120 @@
+[
+  {
+    "id": "299359",
+    "llama": {
+      "title": "2房1厅 独厨独厕 公寓",
+      "address": "多伦多市中心(Yonge / Eglinton)",
+      "price": null,
+      "fees_or_tax": "包水",
+      "property_type": "公寓",
+      "bedrooms": "2房",
+      "bathrooms": "1卫",
+      "parking": "无车位",
+      "days_on_market": "2026-11-13",
+      "highlights": [
+        "步行至 Eglinton 地铁站（1号线）",
+        "周边商场、餐厅、超市齐全",
+        "即刻可入住；一年租约"
+      ],
+      "red_flags": []
+    },
+    "error": null,
+    "sec": 22.8
+  },
+  {
+    "id": "214914",
+    "llama": {
+      "title": "公寓",
+      "address": "195 Redparth Ave, Toronto, ON",
+      "price": null,
+      "fees_or_tax": "包水/电/网",
+      "property_type": "公寓",
+      "bedrooms": "1房",
+      "bathrooms": "1厕",
+      "parking": "无车位",
+      "days_on_market": "2026-11-13",
+      "highlights": [
+        "配套家具",
+        "高速上网",
+        "健身房"
+      ],
+      "red_flags": [
+        "***没有停车位***"
+      ]
+    },
+    "error": null,
+    "sec": 18.6
+  },
+  {
+    "id": "588493",
+    "llama": {
+      "title": "独立屋 分门地下室1房 独厕",
+      "address": "多伦多市中心(yonge st /eglinton)",
+      "price": 850.0,
+      "fees_or_tax": "包水/电/网",
+      "property_type": "独立屋",
+      "bedrooms": "1房",
+      "bathrooms": "1厕",
+      "parking": "无车位",
+      "days_on_market": "2026-10-10",
+      "highlights": [
+        "高速上网",
+        "洗衣机/房",
+        "冷暖空调"
+      ],
+      "red_flags": []
+    },
+    "error": null,
+    "sec": 12.9
+  },
+  {
+    "id": "465049",
+    "llama": {
+      "title": "独立屋 1房",
+      "address": "多伦多市中心(Yonge St/Lawrence Ave)",
+      "price": null,
+      "fees_or_tax": "包水/电/网",
+      "property_type": "独立屋",
+      "bedrooms": "1房",
+      "bathrooms": "未说明",
+      "parking": "无车位",
+      "days_on_market": "2024-09-01",
+      "highlights": [
+        "交通生活极其方便",
+        "步行即可到达周边配套图书馆，健身房，超市，咖啡店及各式餐馆",
+        "屋主擅长烹饪，烘培，可提供日常饮食"
+      ],
+      "red_flags": [
+        "不吸烟",
+        "不养宠物",
+        "少煮食"
+      ]
+    },
+    "error": null,
+    "sec": 18.4
+  },
+  {
+    "id": "686489",
+    "llama": {
+      "title": "公寓 13层1Den 独厨独厕",
+      "address": "8 Eglinton Ave E, Toronto, M4P 0C1",
+      "price": null,
+      "fees_or_tax": "包水/电/网",
+      "property_type": "公寓",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "parking": "无车位",
+      "days_on_market": "2026-10-30",
+      "highlights": [
+        "配套家具",
+        "有线电视",
+        "高速上网"
+      ],
+      "red_flags": [
+        "少煮食"
+      ]
+    },
+    "error": null,
+    "sec": 22.4
+  }
+]

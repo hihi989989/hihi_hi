@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+.deps/
+
+# 密钥和本地配置
+.env
+
+# 运行产生的数据：抓取结果、去重记录、日志
+*.xlsx
+history*.json
+*.log
+run.log
+
+# 个人文件，不公开
+dl/
+*.docx
+add-key.ps1

@@ -1,0 +1,222 @@
+[
+  {
+    "judge": "qwen2.5:3b",
+    "id": "299359",
+    "claim": "步行至 Eglinton 地铁站（1号线）",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "- 步行至 Eglinton 地铁站（1号线），通勤 downtown 快捷",
+    "quote_in_text": true,
+    "sec": 10.0
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "299359",
+    "claim": "周边商场、餐厅、超市齐全",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "- 周边商场、餐厅、超市齐全",
+    "quote_in_text": true,
+    "sec": 1.7
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "299359",
+    "claim": "即刻可入住；一年租约",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "即刻可入住；一年租约",
+    "quote_in_text": true,
+    "sec": 1.6
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "214914",
+    "claim": "配套家具",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "有线电视\n高速上网\n洗衣机/房\n游泳池\n冷暖空调\n健身房\n阳台",
+    "quote_in_text": true,
+    "sec": 11.2
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "214914",
+    "claim": "高速上网",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "有线电视\n高速上网",
+    "quote_in_text": true,
+    "sec": 1.3
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "214914",
+    "claim": "健身房",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "-️⃣配套设施⭐️ -设施齐全的健身房；瑜伽工作室；室内篮球场，室外泳池，配备豪华休息室。室外投射电影室，多功能Party Room",
+    "quote_in_text": false,
+    "sec": 3.1
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "214914",
+    "claim": "***没有停车位***",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "***没有停车位***",
+    "quote_in_text": true,
+    "sec": 1.2
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "588493",
+    "claim": "高速上网",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "房屋信息\n详细介绍\n全新装修，独立卫生间，交通方便，邻近地铁站和巴士站",
+    "quote_in_text": false,
+    "sec": 5.9
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "588493",
+    "claim": "洗衣机/房",
+    "label": true,
+    "source": "llama",
+    "pred": false,
+    "quote": "",
+    "quote_in_text": false,
+    "sec": 1.0
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "588493",
+    "claim": "冷暖空调",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "冷暖空调",
+    "quote_in_text": true,
+    "sec": 1.2
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "465049",
+    "claim": "交通生活极其方便",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "房子位于YONGE和LAWRENCE的Lawrence park South安静安全社区，交通生活极其方便，5分钟步行到地铁Lawrence station. 步行即可到达周边配套图书馆，健身房，超市，咖啡店及各式餐馆......",
+    "quote_in_text": true,
+    "sec": 9.3
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "465049",
+    "claim": "步行即可到达周边配套图书馆，健身房，超市，咖啡店及各式餐馆",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "房间位于2楼，屋主擅长烹饪，烘培，可提供日常饮食。房子位于YONGE和LAWRENCE的Lawrence park South安静安全社区，交通生活极其方便，5分钟步行到地铁Lawrence station. 步行即可到达周边配套图书馆，健身房，超市，咖啡店及各式餐馆......",
+    "quote_in_text": false,
+    "sec": 5.1
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "465049",
+    "claim": "屋主擅长烹饪，烘培，可提供日常饮食",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "房间位于2楼，屋主擅长烹饪，烘培，可提供日常饮食。",
+    "quote_in_text": true,
+    "sec": 2.2
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "465049",
+    "claim": "不吸烟",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "租客要求\n 不吸烟  不养宠物  少煮食",
+    "quote_in_text": true,
+    "sec": 1.9
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "465049",
+    "claim": "不养宠物",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "租客要求\n 不吸烟  不养宠物",
+    "quote_in_text": true,
+    "sec": 1.6
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "465049",
+    "claim": "少煮食",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "租客要求\n 不吸烟  不养宠物  少煮食",
+    "quote_in_text": true,
+    "sec": 2.0
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "686489",
+    "claim": "配套家具",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "配有家具、冷暖空调、阳台；楼内设泳池、健身房、会议室及室内外学习办公区。",
+    "quote_in_text": true,
+    "sec": 13.9
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "686489",
+    "claim": "有线电视",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "配有家具、冷暖空调、阳台；楼内设泳池、健身房、会议室及室内外学习办公区。",
+    "quote_in_text": true,
+    "sec": 2.5
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "686489",
+    "claim": "高速上网",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "配有家具、冷暖空调、阳台；楼内设泳池、健身房、会议室及室内外学习办公区。💰$1,000 CAD/月，包水电网；最短租期6个月，可立即入住。",
+    "quote_in_text": true,
+    "sec": 3.8
+  },
+  {
+    "judge": "qwen2.5:3b",
+    "id": "686489",
+    "claim": "少煮食",
+    "label": true,
+    "source": "llama",
+    "pred": true,
+    "quote": "不养宠物",
+    "quote_in_text": true,
+    "sec": 1.2
+  }
+]
