@@ -1,0 +1,38 @@
+# 离线测试：不访问网站、不调用模型，几十秒跑完。llm-learning/ 有改动就运行。
+name: llm-learning 离线测试
+
+on:
+  push:
+    paths:
+      - "llm-learning/**"
+      - ".github/workflows/llm-learning-tests.yml"
+  pull_request:
+    paths:
+      - "llm-learning/**"
+      - ".github/workflows/llm-learning-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: llm-learning/midtown_houses/requirements.txt
+
+      # 只装 Python 包；测试不打开浏览器，所以不需要 playwright install
+      - name: 安装依赖
+        run: pip install -r llm-learning/midtown_houses/requirements.txt
+
+      - name: Midtown 房源系统测试
+        working-directory: llm-learning/midtown_houses
+        run: pytest -q tests
+
+      - name: 需求覆盖工具测试
+        working-directory: llm-learning/llm-eval-pipeline
+        run: pytest -q tests

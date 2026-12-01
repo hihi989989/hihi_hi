@@ -1,0 +1,85 @@
+# 模型评估质量门禁：改了裁判提示词、评估配置或标注数据时运行。
+# GitHub 的机器连不到 dw-server，所以在 CI 里临时起一个 Ollama 容器，
+# 版本和服务器一样（0.5.7），只用 qwen2.5:3b 一个裁判（约 2 GB）。
+name: llm-learning 模型评估
+
+on:
+  push:
+    paths:
+      - "llm-learning/promptfoo_eval/**"
+      - "llm-learning/judge_experiment/listings.json"
+      - "llm-learning/judge_experiment/step2_judge.py"
+      - ".github/workflows/llm-learning-eval.yml"
+  pull_request:
+    paths:
+      - "llm-learning/promptfoo_eval/**"
+      - "llm-learning/judge_experiment/listings.json"
+      - "llm-learning/judge_experiment/step2_judge.py"
+      - ".github/workflows/llm-learning-eval.yml"
+  workflow_dispatch:
+
+env:
+  JUDGE: qwen2.5:3b
+  JUDGE_LABEL: qwen2.5-3b
+  PROMPTFOO_DISABLE_TELEMETRY: "1"
+  PROMPTFOO_DISABLE_UPDATE: "1"
+
+jobs:
+  judge-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30          # 防止像 DeepEval 那次一样卡一整夜
+    defaults:
+      run:
+        working-directory: llm-learning/promptfoo_eval
+
+    services:
+      ollama:
+        image: ollama/ollama:0.5.7
+        ports:
+          - 11434:11434
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: llm-learning/promptfoo_eval/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装 promptfoo
+        run: npm ci --no-audit --no-fund
+
+      - name: 下载裁判模型
+        run: |
+          curl -sf http://localhost:11434/api/pull -d "{\"model\": \"$JUDGE\", \"stream\": false}"
+          curl -sf http://localhost:11434/api/tags
+
+      - name: 生成测试用例
+        run: python build_tests.py
+
+      - name: 运行评估
+        # promptfoo 有用例不通过时退出码是 100，这是正常的（我们看整体比例）；其他非 0 才是真错误
+        run: |
+          set +e
+          npx promptfoo eval --no-cache --no-progress-bar \
+            --filter-providers "$JUDGE_LABEL" -o results.json -o report.html
+          code=$?
+          if [ $code -ne 0 ] && [ $code -ne 100 ]; then exit $code; fi
+
+      - name: 质量门禁（总准确率 ≥ 85%，假说法识破率 ≥ 80%）
+        run: python summarize.py --gate "$JUDGE_LABEL" --min-accuracy 0.85 --min-reject 0.80
+
+      - name: 上传评估报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: promptfoo-report
+          path: |
+            llm-learning/promptfoo_eval/report.html
+            llm-learning/promptfoo_eval/results.json
+          if-no-files-found: ignore
