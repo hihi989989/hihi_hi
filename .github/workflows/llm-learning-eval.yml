@@ -57,7 +57,7 @@ jobs:
       - name: 下载裁判模型
         run: |
           curl -sf http://localhost:11434/api/pull -d "{\"model\": \"$JUDGE\", \"stream\": false}"
-          curl -sf http://localhost:11434/api/tags
+          echo "::notice::Ollama 模型：$(curl -sf http://localhost:11434/api/tags | head -c 300)"
 
       - name: 生成测试用例
         run: python build_tests.py
@@ -67,9 +67,13 @@ jobs:
         run: |
           set +e
           npx promptfoo eval --no-cache --no-progress-bar \
-            --filter-providers "$JUDGE_LABEL" -o results.json -o report.html
-          code=$?
-          if [ $code -ne 0 ] && [ $code -ne 100 ]; then exit $code; fi
+            --filter-providers "$JUDGE_LABEL" -o results.json -o report.html 2>&1 | tee eval.log
+          code=${PIPESTATUS[0]}
+          if [ $code -ne 0 ] && [ $code -ne 100 ]; then
+            # 把最后几行写成注解：不登录也能在运行页面 / API 里看到
+            tail -n 25 eval.log | sed 's/\x1b\[[0-9;]*m//g' | grep -v '^\s*$' | while IFS= read -r l; do echo "::error::$l"; done
+            exit $code
+          fi
 
       - name: 质量门禁（总准确率 ≥ 85%，假说法识破率 ≥ 80%）
         run: python summarize.py --gate "$JUDGE_LABEL" --min-accuracy 0.85 --min-reject 0.80
