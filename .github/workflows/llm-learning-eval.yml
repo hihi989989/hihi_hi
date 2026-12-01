@@ -52,7 +52,12 @@ jobs:
           python-version: "3.12"
 
       - name: 安装 promptfoo
-        run: npm ci --no-audit --no-fund
+        # promptfoo 0.120.0 在 Linux 上找数据库迁移文件的路径算错了（找 promptfoo/drizzle，
+        # 实际在 promptfoo/dist/drizzle）；Windows 上因为路径是反斜杠，碰巧走对了分支。
+        # 本地 Node 22.16 用不了修过的新版（要求 ≥ 22.22），所以这里补一个链接。
+        run: |
+          npm ci --no-audit --no-fund
+          ln -s dist/drizzle node_modules/promptfoo/drizzle
 
       - name: 下载裁判模型
         run: |
