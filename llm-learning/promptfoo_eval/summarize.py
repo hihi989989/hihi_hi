@@ -60,6 +60,13 @@ def gate(stats, judge: str, min_accuracy: float, min_reject: float) -> list[str]
     if s["格式正确"] < s["总数"]:
         fails.append(f"有 {s['总数'] - s['格式正确']} 条输出格式不对")
 
+    # 在 GitHub Actions 里写一条注解：不登录也能从运行页面 / API 看到分数
+    if os.getenv("GITHUB_ACTIONS"):
+        level = "error" if fails else "notice"
+        print(f"::{level}::{judge} 总准确率 {s['判断正确']}/{s['总数']}（{acc:.0%}），"
+              f"假说法识破 {s['假说法识破']}/{s['假说法']}（{rej:.0%}），"
+              f"格式正确 {s['格式正确']}/{s['总数']}")
+
     # 在 GitHub Actions 的运行页面上显示一张汇总表
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
