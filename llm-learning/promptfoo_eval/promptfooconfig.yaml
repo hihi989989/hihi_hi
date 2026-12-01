@@ -1,0 +1,51 @@
+# promptfoo 评估：本地模型当“裁判”，判断房源原文是否支持某个说法。
+# 数据：tests.yaml（由 build_tests.py 从裁判实验的 30 条人工标注生成）
+# 模型：dw-server 上的 Ollama，通过 SSH 隧道 localhost:11434 访问（OpenAI 兼容接口）
+description: 房源说法裁判评估（30 条人工标注）
+
+prompts:
+  - file://judge_prompt.txt
+
+providers:
+  - id: openai:chat:qwen2.5:3b
+    label: qwen2.5-3b
+    config: &ollama
+      apiBaseUrl: http://localhost:11434/v1
+      apiKey: ollama            # Ollama 不校验，随便填
+      temperature: 0
+      max_tokens: 300
+      response_format: { type: json_object }
+  - id: openai:chat:llama3.2:3b
+    label: llama3.2-3b
+    config: *ollama
+
+defaultTest:
+  assert:
+    # 1. 格式：必须是 JSON，且字段类型正确
+    - type: is-json
+      metric: 格式正确
+      value:
+        type: object
+        required: [supported, quote]
+        properties:
+          supported: { type: boolean }
+          quote: { type: string }
+    # 2. 判断对不对：和人工标注比
+    - type: javascript
+      metric: 判断正确
+      value: |
+        const r = JSON.parse(output);
+        return r.supported === context.vars.label;
+    # 3. 说“支持”时，引文必须真的出自原文（去掉空白后做子串匹配）
+    - type: javascript
+      metric: 引文真实
+      value: |
+        const r = JSON.parse(output);
+        if (!r.supported) return true;
+        const n = s => (s || '').replace(/\s+/g, '');
+        return r.quote !== '' && n(context.vars.listing).includes(n(r.quote));
+
+tests: file://tests.yaml
+
+evaluateOptions:
+  maxConcurrency: 1             # 服务器是共享的 CPU 机器，一次只发一个请求

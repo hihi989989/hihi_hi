@@ -178,10 +178,10 @@ def test_title_symbols_cleaned(raw):
 
 # ---------- 6. 隐私：联系方式不能发给模型 ----------
 def test_contact_info_removed():
-    main = "公寓 $2,600 /月\n联 系 人：\n张三\n微信号：abc123\n437-868-1234"
+    main = "公寓 $2,600 /月\n联 系 人：\n张三\n微信号：abc123\n647-555-0199"
     body = "详细介绍\n请电话 416 555 1234 或微信 wxid_888 或 a@b.com 联系"
     out = scraper.clean_text(main, cut_contact_block=True) + scraper.clean_text(body)
-    for leaked in ("张三", "abc123", "437-868", "416 555", "wxid_888", "a@b.com"):
+    for leaked in ("张三", "abc123", "647-555", "416 555", "wxid_888", "a@b.com"):
         assert leaked not in out
     assert "详细介绍" in out
 

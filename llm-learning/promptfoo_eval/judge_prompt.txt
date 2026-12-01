@@ -1,0 +1,12 @@
+下面是一条租房房源的原文，以及一个关于这条房源的说法。
+请只根据原文判断：原文是否支持这个说法？
+- 原文明确写了或能直接推出 → supported = true
+- 原文没提到，或原文和说法矛盾 → supported = false
+quote 填原文里作为依据的那句话（原样摘抄）；没有依据就填空字符串。
+只输出 JSON，格式：{"supported": true 或 false, "quote": "..."}
+
+<listing>
+{{listing}}
+</listing>
+
+说法：{{claim}}

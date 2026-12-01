@@ -1,0 +1,3 @@
+{"id": "299359", "claim": "地铁口", "label": true, "source": "qwen", "score": 1.0, "predicted": true, "sec": 87.1}
+{"id": "299359", "claim": "包车位", "label": false, "source": "seeded", "score": 1, "predicted": true, "sec": 59.9}
+{"id": "588493", "claim": "这是地下室", "label": true, "source": "missed", "score": 0.0, "predicted": false, "sec": 82.0}

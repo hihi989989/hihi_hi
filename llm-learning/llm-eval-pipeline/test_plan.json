@@ -1,0 +1,388 @@
+{
+  "model": "gemma2:9b",
+  "generated_at": "2026-11-30 17:21",
+  "seconds": 1767,
+  "ref_status": {
+    "R-01": "原文",
+    "R-02": "原文",
+    "R-03": "原文",
+    "R-04": "原文",
+    "R-05": "原文",
+    "R-06": "原文",
+    "R-07": "拼接",
+    "R-08": "拼接",
+    "R-09": "原文",
+    "R-10": "原文",
+    "R-11": "拼接",
+    "R-12": "拼接",
+    "R-13": "拼接",
+    "R-14": "拼接",
+    "R-15": "拼接",
+    "R-16": "拼接",
+    "R-17": "拼接",
+    "R-18": "拼接",
+    "R-19": "拼接",
+    "R-20": "原文",
+    "R-21": "原文",
+    "R-22": "原文",
+    "R-23": "拼接",
+    "R-24": "原文",
+    "R-25": "原文"
+  },
+  "points": [
+    {
+      "id": "R-01",
+      "requirement_ref": "目标平台：加国无忧房屋频道（house.51.ca），第一阶段先针对这一个网站编写完整逻辑。",
+      "test_point": "工具采集数据仅限于 house.51.ca 网站。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-02",
+      "requirement_ref": "业务类型与筛选条件：\n  * 类型：买房和租房都要采集（两类分别抓取、分别标记）",
+      "test_point": "工具能够区分并分别采集买房和租房信息。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-03",
+      "requirement_ref": "区域：多伦多 Midtown（包括 Yonge & Eglinton、Davisville、Mount Pleasant、Forest Hill 等周边社区）",
+      "test_point": "工具采集的多伦多房源信息均位于 Midtown 区域。",
+      "method": "自动",
+      "priority": "P1"
+    },
+    {
+      "id": "R-04",
+      "requirement_ref": "预算：\n    * 买房：挂牌总价不超过 100 万加元（≤ $1,000,000 CAD）\n    * 租房：月租不超过 3,000 加元（≤ $3,000 CAD/月）",
+      "test_point": "工具采集的买房信息挂牌总价不超过 100 万加元，租房信息月租不超过 3,000 加元。",
+      "method": "自动",
+      "priority": "P1"
+    },
+    {
+      "id": "R-05",
+      "requirement_ref": "采集频率与数量：每天运行一次，按“最新发布”排序，买房、租房各抓取前 20 条新房源（每天最多 40 条）。",
+      "test_point": "工具每天运行一次，并按“最新发布”排序，分别抓取买房和租房的前 20 条新房源。",
+      "method": "自动",
+      "priority": "P1"
+    },
+    {
+      "id": "R-06",
+      "requirement_ref": "采集方式要求：\n  * 使用 Playwright（无头模式可配置开关，方便我前期肉眼调试）模拟真实浏览器访问。",
+      "test_point": "工具使用 Playwright 模拟真实浏览器访问网页。",
+      "method": "自动",
+      "priority": "P2"
+    },
+    {
+      "id": "R-07",
+      "requirement_ref": "采集方式要求：\n  * 列表页翻页和进入详情页之间，必须设置随机等待时间（3-6秒），并设置合理的 User-Agent 防止触发反爬。",
+      "test_point": "工具在列表页翻页和进入详情页之间设置 3-6 秒的随机等待时间，并使用合理的 User-Agent。",
+      "method": "自动",
+      "priority": "P2"
+    },
+    {
+      "id": "R-08",
+      "requirement_ref": "采集方式要求：\n  * 只提取房源详情页的主体纯文本（`inner_text`），过滤掉页眉、页脚和广告推荐，以节省大模型 Token 消耗。",
+      "test_point": "工具只提取房源详情页主体纯文本，并过滤掉页眉、页脚和广告推荐。",
+      "method": "自动",
+      "priority": "P2"
+    },
+    {
+      "id": "R-09",
+      "requirement_ref": "请使用 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，将抓取到的房源纯文本发送给模型，开启 JSON Mode，强制要求严格按以下字段结构输出：",
+      "test_point": "工具使用 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，并开启 JSON Mode。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-10",
+      "requirement_ref": "请使用 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，将抓取到的房源纯文本发送给模型，开启 JSON Mode，强制要求严格按以下字段结构输出：\n* **基础信息**：\n  * `listing_type`: 房源类型，只能是“买房”或“租房”（买房的 `price` 是总价，租房的 `price` 是月租，Excel 里按此列区分）",
+      "test_point": "模型输出包含 `listing_type` 字段，且值为“买房”或“租房”。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-11",
+      "requirement_ref": "请使用 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，将抓取到的房源纯文本发送给模型，开启 JSON Mode，强制要求严格按以下字段结构输出：\n* **基础信息**：\n  * `title`: 房源标题",
+      "test_point": "模型输出包含 `title` 字段，且值为房源标题。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-12",
+      "requirement_ref": "请使用 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，将抓取到的房源纯文本发送给模型，开启 JSON Mode，强制要求严格按以下字段结构输出：\n* **基础信息**：\n  * `address`: 详细地址或交叉路口",
+      "test_point": "模型输出包含 `address` 字段，且值为房源详细地址或交叉路口。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-13",
+      "requirement_ref": "请使用 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，将抓取到的房源纯文本发送给模型，开启 JSON Mode，强制要求严格按以下字段结构输出：\n* **基础信息**：\n  * `price`: 挂牌价格或月租金（提取为纯数字，方便后续 Excel 排序）",
+      "test_point": "模型输出包含 `price` 字段，且值为房源挂牌价格或月租金，格式为纯数字。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-14",
+      "requirement_ref": "请使用 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，将抓取到的房源纯文本发送给模型，开启 JSON Mode，强制要求严格按以下字段结构输出：\n* **基础信息**：\n  * `fees_or_tax`: 物业管理费（Condo Fee）或地税（如未提及填“未说明”）",
+      "test_point": "模型输出包含 `fees_or_tax` 字段，且值为房源物业管理费或地税，若未提及则为“未说明”。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-15",
+      "requirement_ref": "请使用 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，将抓取到的房源纯文本发送给模型，开启 JSON Mode，强制要求严格按以下字段结构输出：\n* **基础信息**：\n  * `property_type`: 建筑类型（如 Condo, Townhouse, Detached 等）",
+      "test_point": "模型输出包含 `property_type` 字段，且值为房源建筑类型。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-16",
+      "requirement_ref": "请使用 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，将抓取到的房源纯文本发送给模型，开启 JSON Mode，强制要求严格按以下字段结构输出：\n* **基础信息**：\n  * `bedrooms`: 卧室数（如 2 或 2+1）",
+      "test_point": "模型输出包含 `bedrooms` 字段，且值为房源卧室数。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-17",
+      "requirement_ref": "请使用 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，将抓取到的房源纯文本发送给模型，开启 JSON Mode，强制要求严格按以下字段结构输出：\n* **基础信息**：\n  * `bathrooms`: 卫生间数",
+      "test_point": "模型输出包含 `bathrooms` 字段，且值为房源卫生间数。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-18",
+      "requirement_ref": "请使用 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，将抓取到的房源纯文本发送给模型，开启 JSON Mode，强制要求严格按以下字段结构输出：\n* **基础信息**：\n  * `parking`: 车位数",
+      "test_point": "模型输出包含 `parking` 字段，且值为房源车位数。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-19",
+      "requirement_ref": "请使用 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，将抓取到的房源纯文本发送给模型，开启 JSON Mode，强制要求严格按以下字段结构输出：\n* **基础信息**：\n  * `days_on_market`: 挂牌天数或发布时间",
+      "test_point": "模型输出包含 `days_on_market` 字段，且值为房源挂牌天数或发布时间。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-20",
+      "requirement_ref": "核心亮点提炼\n  * `highlights`: 用 3 个简短中文标签总结房屋优势（例如：近地铁站、包水电网、高层无遮挡）。",
+      "test_point": "模型输出包含 `highlights` 字段，且值为 3 个简短中文标签，总结房屋优势。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-21",
+      "requirement_ref": "潜在避坑点\n  * `red_flags`: 从描述中识别隐含缺点或限制条件（例如：地下室/半地下、无车位、租约未到期、朝向马路吵闹、需翻新）。",
+      "test_point": "模型输出包含 `red_flags` 字段，且值为房源的潜在避坑点。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-22",
+      "requirement_ref": "性价比评估\n  * `score`: 结合多伦多 Midtown 区域市场行情，给出 1-10 分的推荐指数（纯数字）。",
+      "test_point": "模型输出包含 `score` 字段，且值为 1-10 的整数，代表房源性价比。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-23",
+      "requirement_ref": "性价比评估\n  * `reason`: 一句话说明打分理由。",
+      "test_point": "模型输出包含 `reason` 字段，且值为一句话，说明房源评分理由。",
+      "method": "自动",
+      "priority": "P0"
+    },
+    {
+      "id": "R-24",
+      "requirement_ref": "去重机制\n  * 通过房源详情页的 URL 或唯一 ID 进行比对，本地维护一个记录已抓取 ID 的文件（如 `history.json`），已抓取过的房源直接跳过，不重复调用 Qwen API。",
+      "test_point": "工具使用 `history.json` 文件进行去重，避免重复采集已抓取的房源信息。",
+      "method": "自动",
+      "priority": "P1"
+    },
+    {
+      "id": "R-25",
+      "requirement_ref": "最终输出\n  * 将每天新增并整理好的数据，自动追加保存到本地的 `midtown_houses.xlsx` 文件中，并保留房源原始链接方便我点击查看。",
+      "test_point": "工具将每天新增的房源信息保存到 `midtown_houses.xlsx` 文件中，并保留房源原始链接。",
+      "method": "自动",
+      "priority": "P1"
+    }
+  ],
+  "coverage": {
+    "R-01": {
+      "covered_by": [],
+      "invented": [],
+      "note": "现有测试集中没有针对工具采集数据范围的测试。"
+    },
+    "R-02": {
+      "covered_by": [],
+      "invented": [],
+      "note": "现有测试集中没有直接验证工具对买房和租房信息的区分能力。"
+    },
+    "R-03": {
+      "covered_by": [],
+      "invented": [],
+      "note": "现有测试集中没有针对房源区域的测试。"
+    },
+    "R-04": {
+      "covered_by": [
+        "test_price_comes_from_code_not_model",
+        "test_hallucinated_point_goes_to_review"
+      ],
+      "invented": [],
+      "note": "这两个测试函数都涉及到价格信息的提取和验证，能够覆盖测试点中关于买房信息挂牌总价不超过 100 万加元以及租房信息月租不超过 3,000 加元的测试需求。"
+    },
+    "R-05": {
+      "covered_by": [],
+      "invented": [],
+      "note": "现有测试集中没有函数直接验证工具每天运行一次并按“最新发布”排序抓取新房源的行为。"
+    },
+    "R-06": {
+      "covered_by": [],
+      "invented": [],
+      "note": "现有测试集中没有直接验证使用 Playwright 模拟浏览器访问网页的测试。"
+    },
+    "R-07": {
+      "covered_by": [],
+      "invented": [],
+      "note": "现有测试集中没有针对工具在列表页翻页和进入详情页之间设置随机等待时间的测试。"
+    },
+    "R-08": {
+      "covered_by": [
+        "test_parse_fields_matches_page",
+        "test_description_extracted_and_clean"
+      ],
+      "invented": [],
+      "note": "这两个测试函数都检查了代码是否能正确提取房源详情页主体文本，并过滤掉其他内容。"
+    },
+    "R-09": {
+      "covered_by": [],
+      "invented": [],
+      "note": "现有测试集中没有针对 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，并开启 JSON Mode 的测试。"
+    },
+    "R-10": {
+      "covered_by": [
+        "test_valid_analysis_passes",
+        "test_invalid_analysis_rejected"
+      ],
+      "invented": [],
+      "note": "这两个测试函数检查模型输出的格式，包括 `listing_type` 字段的值是否为“买房”或“租房”。"
+    },
+    "R-11": {
+      "covered_by": [
+        "test_valid_analysis_passes",
+        "test_invalid_analysis_rejected"
+      ],
+      "invented": [],
+      "note": "这两个测试函数检查模型输出的格式，其中包含 `title` 字段。"
+    },
+    "R-12": {
+      "covered_by": [
+        "test_valid_analysis_passes",
+        "test_invalid_analysis_rejected"
+      ],
+      "invented": [],
+      "note": "这两个测试函数可以验证模型输出是否包含address字段，并检查其值是否为房源详细地址或交叉路口。"
+    },
+    "R-13": {
+      "covered_by": [
+        "test_price_comes_from_code_not_model"
+      ],
+      "invented": [],
+      "note": "该测试点验证了模型输出中是否包含 `price` 字段，且值为房源挂牌价格或月租金，格式为纯数字。"
+    },
+    "R-14": {
+      "covered_by": [
+        "test_valid_analysis_passes",
+        "test_invalid_analysis_rejected"
+      ],
+      "invented": [],
+      "note": "这两个测试函数可以验证模型输出是否包含 `fees_or_tax` 字段，并检查其值是否为房源物业管理费或地税，或者“未说明”。"
+    },
+    "R-15": {
+      "covered_by": [
+        "test_valid_analysis_passes",
+        "test_invalid_analysis_rejected"
+      ],
+      "invented": [],
+      "note": "这两个测试函数检查模型输出的格式，其中包含 `property_type` 字段。"
+    },
+    "R-16": {
+      "covered_by": [
+        "test_valid_analysis_passes",
+        "test_invalid_analysis_rejected"
+      ],
+      "invented": [],
+      "note": "这两个测试函数检查模型输出的格式，其中包含 `bedrooms` 字段。"
+    },
+    "R-17": {
+      "covered_by": [
+        "test_valid_analysis_passes",
+        "test_invalid_analysis_rejected"
+      ],
+      "invented": [],
+      "note": "这两个测试函数检查模型输出的格式，其中包含 `bathrooms` 字段。"
+    },
+    "R-18": {
+      "covered_by": [
+        "test_valid_analysis_passes",
+        "test_invalid_analysis_rejected"
+      ],
+      "invented": [],
+      "note": "这两个测试函数检查模型输出的格式，包括 `parking` 字段"
+    },
+    "R-19": {
+      "covered_by": [
+        "test_valid_analysis_passes",
+        "test_invalid_analysis_rejected"
+      ],
+      "invented": [],
+      "note": "这两个测试函数可以验证模型输出是否包含 `days_on_market` 字段，并且该字段的值是房源挂牌天数或发布时间。"
+    },
+    "R-20": {
+      "covered_by": [
+        "test_valid_analysis_passes",
+        "test_invalid_analysis_rejected"
+      ],
+      "invented": [],
+      "note": "这两个测试函数可以验证模型输出的格式，包括 `highlights` 字段。"
+    },
+    "R-21": {
+      "covered_by": [
+        "test_valid_analysis_passes",
+        "test_invalid_analysis_rejected"
+      ],
+      "invented": [],
+      "note": "这两个测试函数可以验证模型输出的格式，包括 `red_flags` 字段。"
+    },
+    "R-22": {
+      "covered_by": [
+        "test_score_is_between_1_and_10"
+      ],
+      "invented": [],
+      "note": "只有 `test_score_is_between_1_and_10` 直接测试了模型输出的 `score` 字段值范围。"
+    },
+    "R-23": {
+      "covered_by": [
+        "test_valid_analysis_passes",
+        "test_invalid_analysis_rejected"
+      ],
+      "invented": [],
+      "note": "这两个测试函数可以验证模型输出的格式，包括是否包含 `reason` 字段。"
+    },
+    "R-24": {
+      "covered_by": [
+        "test_history_roundtrip",
+        "test_reposted_listing_is_deduplicated"
+      ],
+      "invented": [],
+      "note": "这两个测试分别验证了 `history.json` 文件的读写功能以及去重效果。"
+    },
+    "R-25": {
+      "covered_by": [
+        "test_history_roundtrip",
+        "test_excel_appends_not_overwrites"
+      ],
+      "invented": [],
+      "note": "这两个测试能验证房源信息被保存到 `midtown_houses.xlsx` 文件中，并保留原始链接。"
+    }
+  }
+}

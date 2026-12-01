@@ -1,0 +1,245 @@
+{
+  "model": "gemma2:9b",
+  "generated_at": "2026-11-30 16:51",
+  "seconds": 421,
+  "unverified_refs": [
+    "R-07",
+    "R-08",
+    "R-11",
+    "R-12",
+    "R-13",
+    "R-14"
+  ],
+  "points": [
+    {
+      "id": "R-01",
+      "requirement_ref": "目标平台：加国无忧房屋频道（house.51.ca），第一阶段先针对这一个网站编写完整逻辑。",
+      "test_point": "工具访问的网址为 house.51.ca",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-02",
+      "requirement_ref": "业务类型与筛选条件：\n  * 类型：买房和租房都要采集（两类分别抓取、分别标记）",
+      "test_point": "工具能够区分并分别抓取买房和租房信息",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-03",
+      "requirement_ref": "区域：多伦多 Midtown（包括 Yonge & Eglinton、Davisville、Mount Pleasant、Forest Hill 等周边社区）",
+      "test_point": "工具抓取的房源信息位于多伦多Midtown地区",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-04",
+      "requirement_ref": "预算：\n    * 买房：挂牌总价不超过 100 万加元（≤ $1,000,000 CAD）\n    * 租房：月租不超过 3,000 加元（≤ $3,000 CAD/月）",
+      "test_point": "工具抓取的买房信息挂牌总价不超过100万加元，租房信息月租不超过3000加元",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-05",
+      "requirement_ref": "采集频率与数量：每天运行一次，按“最新发布”排序，买房、租房各抓取前 20 条新房源（每天最多 40 条）。",
+      "test_point": "工具每天运行一次，并抓取最新的20条买房信息和20条租房信息",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-06",
+      "requirement_ref": "采集方式要求：\n  * 使用 Playwright（无头模式可配置开关，方便我前期肉眼调试）模拟真实浏览器访问。",
+      "test_point": "工具使用Playwright库进行网页抓取，并支持切换到无头模式",
+      "method": "人工",
+      "priority": "P2"
+    },
+    {
+      "id": "R-07",
+      "requirement_ref": "采集方式要求：\n  * 列表页翻页和进入详情页之间，必须设置随机等待时间（3-6秒），并设置合理的 User-Agent 防止触发反爬。",
+      "test_point": "工具在列表页翻页和进入详情页之间设置3-6秒的随机等待时间，并使用合理的User-Agent",
+      "method": "人工",
+      "priority": "P2"
+    },
+    {
+      "id": "R-08",
+      "requirement_ref": "采集方式要求：\n  * 只提取房源详情页的主体纯文本（`inner_text`），过滤掉页眉、页脚和广告推荐，以节省大模型 Token 消耗。",
+      "test_point": "工具只抓取房源详情页主体纯文本，并过滤掉页眉、页脚和广告推荐",
+      "method": "人工",
+      "priority": "P2"
+    },
+    {
+      "id": "R-09",
+      "requirement_ref": "请使用 `openai` 兼容 SDK 调用阿里云百炼（DashScope）的 `qwen-plus` 模型，将抓取到的房源纯文本发送给模型，开启 JSON Mode，强制要求严格按以下字段结构输出：",
+      "test_point": "工具使用 openai sdk 调用 qwen-plus 模型进行数据处理，并以JSON格式输出结果",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-10",
+      "requirement_ref": "基础信息：\n  * `listing_type`: 房源类型，只能是“买房”或“租房”（买房的 `price` 是总价，租房的 `price` 是月租，Excel 里按此列区分）",
+      "test_point": "模型输出结果包含 `listing_type` 字段，且值为“买房”或“租房”，并根据房源类型正确区分价格",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-11",
+      "requirement_ref": "基础信息：\n  * `title`: 房源标题\n  * `address`: 详细地址或交叉路口\n  * `price`: 挂牌价格或月租金（提取为纯数字，方便后续 Excel 排序）",
+      "test_point": "模型输出结果包含 `title`、`address` 和 `price` 字段，且数据与网页信息一致",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-12",
+      "requirement_ref": "基础信息：\n  * `fees_or_tax`: 物业管理费（Condo Fee）或地税（如未提及填“未说明”）\n  * `property_type`: 建筑类型（如 Condo, Townhouse, Detached 等）",
+      "test_point": "模型输出结果包含 `fees_or_tax` 和 `property_type` 字段，且数据与网页信息一致",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-13",
+      "requirement_ref": "基础信息：\n  * `bedrooms`: 卧室数（如 2 或 2+1）\n  * `bathrooms`: 卫生间数",
+      "test_point": "模型输出结果包含 `bedrooms` 和 `bathrooms` 字段，且数据与网页信息一致",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-14",
+      "requirement_ref": "基础信息：\n  * `parking`: 车位数\n  * `days_on_market`: 挂牌天数或发布时间",
+      "test_point": "模型输出结果包含 `parking` 和 `days_on_market` 字段，且数据与网页信息一致",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-15",
+      "requirement_ref": "核心亮点提炼：\n  * `highlights`: 用 3 个简短中文标签总结房屋优势（例如：近地铁站、包水电网、高层无遮挡）。",
+      "test_point": "模型输出结果包含 `highlights` 字段，且包含3个简短中文标签总结房屋优势",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-16",
+      "requirement_ref": "潜在避坑点：\n  * `red_flags`: 从描述中识别隐含缺点或限制条件（例如：地下室/半地下、无车位、租约未到期、朝向马路吵闹、需翻新）。",
+      "test_point": "模型输出结果包含 `red_flags` 字段，且包含从房源描述中识别出的隐含缺点或限制条件",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-17",
+      "requirement_ref": "性价比评估：\n  * `score`: 结合多伦多 Midtown 区域市场行情，给出 1-10 分的推荐指数（纯数字）。\n  * `reason`: 一句话说明打分理由。",
+      "test_point": "模型输出结果包含 `score` 和 `reason` 字段，且 `score` 值在1到10之间，并有简要的打分理由",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-18",
+      "requirement_ref": "去重机制：通过房源详情页的 URL 或唯一 ID 进行比对，本地维护一个记录已抓取 ID 的文件（如 `history.json`），已抓取过的房源直接跳过，不重复调用 Qwen API。",
+      "test_point": "工具使用 `history.json` 文件进行去重，避免重复抓取已有的房源信息",
+      "method": "人工",
+      "priority": "P0"
+    },
+    {
+      "id": "R-19",
+      "requirement_ref": "最终输出：将每天新增并整理好的数据，自动追加保存到本地的 `midtown_houses.xlsx` 文件中，并保留房源原始链接方便我点击查看。",
+      "test_point": "工具将每天新增的房源信息保存到 `midtown_houses.xlsx` 文件中，并包含房源原始链接",
+      "method": "人工",
+      "priority": "P0"
+    }
+  ],
+  "coverage": {
+    "R-01": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-02": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-03": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-04": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-05": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-06": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-07": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-08": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-09": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-10": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-11": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-12": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-13": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-14": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-15": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-16": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-17": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-18": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    },
+    "R-19": {
+      "covered_by": [],
+      "invented": [],
+      "note": "非自动化测试点，不做对照"
+    }
+  }
+}

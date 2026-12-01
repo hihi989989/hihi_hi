@@ -1,0 +1,12 @@
+{
+  "name": "promptfoo-eval",
+  "private": true,
+  "description": "房源说法裁判评估（promptfoo + 本地 Ollama）",
+  "scripts": {
+    "eval": "promptfoo eval --no-cache -o results.json -o report.html",
+    "view": "promptfoo view"
+  },
+  "devDependencies": {
+    "promptfoo": "0.120.0"
+  }
+}
